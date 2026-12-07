@@ -1,0 +1,4 @@
+relationship sales-project
+	crossFilteringBehavior: bothDirections
+	fromColumn: Sales.ProjectKey
+	toColumn: Project.ProjectKey

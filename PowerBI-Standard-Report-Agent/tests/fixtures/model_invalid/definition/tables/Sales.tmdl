@@ -1,0 +1,43 @@
+table Sales
+	lineageTag: 11111111-1111-1111-1111-111111111111
+
+	measure m_total = SUM(Sales[Amount])
+
+	measure 'Margin Pct' = [Total Sales] / SUM(Sales[Cost])
+		formatString: #,##0
+		displayFolder: Finance
+
+	measure 'Unfiltered Sales' = CALCULATE(SUM(Sales[Amount]), ALL(Sales))
+		formatString: $#,##0.00
+		displayFolder: 01 - Base Measures
+
+	/// Broken reference example measure used by the validator tests only.
+	measure 'Missing Column Total' = SUM(Sales[DoesNotExist])
+		formatString: #,##0
+		displayFolder: 01 - Base Measures
+
+	column Amount
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Amount
+
+	column ProjectKey
+		dataType: string
+		summarizeBy: sum
+		sourceColumn: ProjectKey
+
+	column 'Project Number'
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: ProjectNumber
+
+	column 'Order Date'
+		dataType: dateTime
+		sourceColumn: OrderDate
+
+	column 'Net Amount' = Sales[Amount] * 0.9
+		dataType: double
+
+	partition Sales = m
+		mode: import
+		source = Table.FromRows({})

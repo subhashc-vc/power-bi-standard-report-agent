@@ -1,0 +1,224 @@
+{
+  "$comment": "Single source of truth for numeric design values. Markdown standards explain these values and must not redefine them. Pixel values are Power BI report canvas pixels; font sizes are Power BI font points.",
+  "tokenSet": {
+    "name": "Enterprise Power BI Design Tokens",
+    "version": "1.0.0",
+    "paletteStatus": "provisional",
+    "paletteOverride": "Approved corporate branding may replace the palette centrally by editing this file and themes/enterprise-powerbi-theme.json together; reports must never override palette values locally."
+  },
+  "enforcementTiers": {
+    "mandatory": "Must be met. A violation is reported as FAIL.",
+    "recommended": "Default target. A deviation is reported as WARNING unless an approved exception exists.",
+    "allowedException": "Documented deviation that is acceptable when listed in an approved exception record.",
+    "unsupportedNative": "Cannot be enforced through a native Power BI property. Treated as a design target.",
+    "manualVerification": "Cannot be checked from PBIR/TMDL files. Reported as NOT VERIFIED until a person confirms it."
+  },
+  "canvas": {
+    "canvasType": "Custom",
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "pbirDisplayOption": "FitToPage",
+    "pbirDisplayOptionTier": "recommended",
+    "specialPurposePages": {
+      "tooltip": { "width": 320, "height": 240, "maxWidth": 480, "maxHeight": 360 },
+      "mobile": { "note": "Mobile layouts use the Power BI mobile layout canvas and are exempt from the 1920 x 1080 rule." },
+      "approvedSpecial": { "note": "Any other page size requires an approved exception record." }
+    },
+    "tier": "mandatory"
+  },
+  "layout": {
+    "outerMargin": 24,
+    "horizontalSpacing": 16,
+    "verticalSpacing": 16,
+    "internalVisualPadding": 16,
+    "gridColumns": 12,
+    "headerHeight": 72,
+    "footerHeight": 32,
+    "slicerSectionHeight": 80,
+    "gridSnapTolerance": 1.5,
+    "spacingTolerance": 1.0,
+    "derived": {
+      "contentLeft": 24,
+      "contentRight": 1896,
+      "contentWidth": 1872,
+      "columnWidth": 141.3333,
+      "headerTop": 0,
+      "headerBottom": 72,
+      "slicerBandTop": 88,
+      "slicerBandBottom": 168,
+      "contentTop": 184,
+      "contentBottom": 1032,
+      "contentHeight": 848,
+      "footerTop": 1048,
+      "footerBottom": 1080,
+      "columnSpanWidths": {
+        "1": 141.33,
+        "2": 298.67,
+        "3": 456,
+        "4": 613.33,
+        "5": 770.67,
+        "6": 928,
+        "7": 1085.33,
+        "8": 1242.67,
+        "9": 1400,
+        "10": 1557.33,
+        "11": 1714.67,
+        "12": 1872
+      },
+      "note": "columnWidth = (contentWidth - 11 * horizontalSpacing) / 12. A span of n columns is n * columnWidth + (n - 1) * horizontalSpacing. Row heights that tile the content area: 144 (KPI) + 16 + 336 + 16 + 336 = 848."
+    },
+    "zones": {
+      "header": { "y": 0, "height": 72, "fullBleedAllowed": true },
+      "slicerBand": { "y": 88, "height": 80 },
+      "content": { "y": 184, "height": 848 },
+      "footer": { "y": 1048, "height": 32, "fullBleedAllowed": true }
+    },
+    "headerSlots": {
+      "logo": { "x": 24, "y": 16, "width": 160, "height": 40 },
+      "pageTitle": { "x": 200, "y": 12, "width": 884, "height": 48 },
+      "pageNavigation": { "x": 1100, "y": 16, "width": 796, "height": 40 }
+    },
+    "footerSlots": {
+      "footerText": { "x": 24, "y": 1048, "width": 1200, "height": 32 },
+      "lastRefresh": { "x": 1296, "y": 1048, "width": 600, "height": 32 }
+    },
+    "tier": "mandatory",
+    "tolerancesTier": "recommended"
+  },
+  "surfaces": {
+    "pageBackground": "#F5F6F8",
+    "visualBackground": "#FFFFFF",
+    "visualBorderColor": "#E2E5E9",
+    "visualBorderWidth": 1,
+    "visualCornerRadius": 8,
+    "visualShadow": false,
+    "tier": "mandatory"
+  },
+  "typography": {
+    "fontFamily": "Segoe UI",
+    "allowedFontFamilies": ["Segoe UI", "Segoe UI Semibold", "Segoe UI Bold"],
+    "weightMapping": {
+      "Regular": { "pbirFontFamily": "Segoe UI", "bold": false },
+      "Semibold": { "pbirFontFamily": "Segoe UI Semibold", "bold": false },
+      "Bold": { "pbirFontFamily": "Segoe UI", "bold": true },
+      "tier": "manualVerification",
+      "note": "Power BI exposes weight through the font family name and the bold toggle. Confirm rendering of Semibold and Bold in Desktop because the native weight options differ per visual."
+    },
+    "components": {
+      "reportTitle": { "size": 32, "weight": "Bold", "colorRole": "textPrimary" },
+      "pageTitle": { "size": 26, "weight": "Semibold", "colorRole": "textPrimary" },
+      "sectionHeading": { "size": 22, "weight": "Semibold", "colorRole": "textPrimary" },
+      "visualTitle": { "size": 18, "weight": "Semibold", "colorRole": "textPrimary" },
+      "visualSubtitle": { "size": 14, "weight": "Regular", "colorRole": "textSecondary" },
+      "kpiCalloutValue": { "size": 40, "minSize": 36, "maxSize": 44, "weight": "Semibold", "colorRole": "textPrimary" },
+      "kpiCategoryLabel": { "size": 16, "weight": "Regular", "colorRole": "textSecondary" },
+      "kpiReferenceLabel": { "size": 13, "weight": "Regular", "colorRole": "textSecondary" },
+      "slicerTitle": { "size": 14, "weight": "Semibold", "colorRole": "textPrimary" },
+      "slicerValues": { "size": 14, "weight": "Regular", "colorRole": "textPrimary" },
+      "xAxisTitle": { "size": 14, "weight": "Semibold", "colorRole": "textSecondary" },
+      "yAxisTitle": { "size": 14, "weight": "Semibold", "colorRole": "textSecondary" },
+      "xAxisLabels": { "size": 13, "weight": "Regular", "colorRole": "textSecondary" },
+      "yAxisLabels": { "size": 13, "weight": "Regular", "colorRole": "textSecondary" },
+      "dataLabels": { "size": 13, "weight": "Regular", "colorRole": "textPrimary" },
+      "legendTitle": { "size": 14, "weight": "Semibold", "colorRole": "textSecondary" },
+      "legendValues": { "size": 13, "weight": "Regular", "colorRole": "textSecondary" },
+      "tableHeaders": { "size": 14, "weight": "Semibold", "colorRole": "textPrimary" },
+      "tableValues": { "size": 13, "weight": "Regular", "colorRole": "textPrimary" },
+      "matrixRowHeaders": { "size": 14, "weight": "Semibold", "colorRole": "textPrimary" },
+      "matrixColumnHeaders": { "size": 14, "weight": "Semibold", "colorRole": "textPrimary" },
+      "matrixValues": { "size": 13, "weight": "Regular", "colorRole": "textPrimary" },
+      "tableMatrixTotals": { "size": 14, "weight": "Bold", "colorRole": "textPrimary" },
+      "tooltipTitle": { "size": 16, "weight": "Semibold", "colorRole": "textPrimary" },
+      "tooltipValues": { "size": 13, "weight": "Regular", "colorRole": "textPrimary" },
+      "navigationButtons": { "size": 14, "weight": "Semibold", "colorRole": "textPrimary" },
+      "footer": { "size": 11, "weight": "Regular", "colorRole": "textSecondary" },
+      "lastRefresh": { "size": 11, "weight": "Regular", "colorRole": "textSecondary" }
+    },
+    "minimumFontSizeAnyText": 11,
+    "alignment": {
+      "text": "Left",
+      "numeric": "Right",
+      "kpiDefault": "Left",
+      "date": "Left"
+    },
+    "wordWrap": {
+      "titles": true,
+      "tableHeaders": true,
+      "tableValues": false,
+      "truncation": "Ellipsis"
+    },
+    "tier": "mandatory",
+    "alignmentTier": "recommended"
+  },
+  "colors": {
+    "primary": "#18354C",
+    "secondary": "#477C9E",
+    "accent": "#38A3A5",
+    "pageBackground": "#F5F6F8",
+    "visualBackground": "#FFFFFF",
+    "border": "#E2E5E9",
+    "textPrimary": "#18354C",
+    "textSecondary": "#475569",
+    "textOnDark": "#FFFFFF",
+    "textDisabled": "#9CA3AF",
+    "tableHeaderBackground": "#E9EEF3",
+    "tableAlternateRowBackground": "#F5F6F8",
+    "status": {
+      "favorable": "#16805D",
+      "warning": "#D97706",
+      "unfavorable": "#C53030",
+      "information": "#2563EB",
+      "neutral": "#64748B",
+      "notAvailable": "#9CA3AF"
+    },
+    "statusMeaning": "Status colors express business meaning (favorable / unfavorable), not arithmetic sign. A positive number is not automatically favorable; for example, a cost overrun is unfavorable.",
+    "categorical": ["#18354C", "#477C9E", "#38A3A5", "#8E6C8A", "#C9A227", "#6B8F71", "#A44A6B", "#7B8794"],
+    "categoricalNote": "Order is fixed. The same business category must keep the same color on every page. Do not use status colors for categories.",
+    "sequential": ["#E8F1F6", "#C3DAE7", "#9CC1D7", "#6FA2C2", "#477C9E", "#2F5E7D", "#18354C"],
+    "diverging": ["#18354C", "#477C9E", "#9CC1D7", "#F5F6F8", "#D2B7CE", "#8E6C8A", "#5E3F5A"],
+    "divergingNote": "Neutral diverging scale that does not imply good or bad. Use status colors only when business meaning is defined.",
+    "states": {
+      "selected": { "fill": "#18354C", "text": "#FFFFFF", "border": "#18354C" },
+      "unselected": { "fill": "#FFFFFF", "text": "#475569", "border": "#E2E5E9" },
+      "hover": { "fill": "#E9EEF3", "text": "#18354C", "border": "#477C9E" },
+      "disabled": { "fill": "#F5F6F8", "text": "#9CA3AF", "border": "#E2E5E9" },
+      "hoverTier": "manualVerification"
+    },
+    "approvedNeutralTints": ["#FFFFFF", "#F5F6F8", "#E9EEF3", "#E2E5E9", "#CBD5E1"],
+    "tier": "mandatory"
+  },
+  "accessibility": {
+    "minimumTextContrastRatio": 4.5,
+    "minimumLargeTextContrastRatio": 3.0,
+    "largeTextMinimumPoints": 18,
+    "minimumNonTextContrastRatio": 3.0,
+    "requireAltTextOnDataVisuals": true,
+    "requireVisualTitles": true,
+    "statusMustNotRelyOnColorAlone": true,
+    "requiredLaptopResolutions": [
+      { "name": "Full HD", "width": 1920, "height": 1080 },
+      { "name": "Laptop HD+", "width": 1600, "height": 900 },
+      { "name": "Laptop WXGA", "width": 1366, "height": 768 }
+    ],
+    "tier": "mandatory",
+    "tierNotes": "Contrast of text on the default visual background is checked automatically. Tab order, screen reader behavior and resolution fit are manualVerification."
+  },
+  "performance": {
+    "maxVisualsPerPageTarget": 15,
+    "maxVisualsPerPageHard": 25,
+    "maxHighCardinalityCategories": 30,
+    "tier": "recommended",
+    "note": "Counts exclude textboxes, shapes, images and buttons. Thresholds are validation targets, not Power BI limits."
+  },
+  "validation": {
+    "statuses": ["PASS", "FAIL", "WARNING", "NOT VERIFIED", "NOT APPLICABLE"],
+    "severities": ["critical", "major", "minor", "info"],
+    "severityWeights": { "critical": 5, "major": 3, "minor": 1, "info": 0 },
+    "warningCredit": 0.5,
+    "passThresholdPercent": 90,
+    "minimumCoveragePercent": 70,
+    "scoreFormula": "score = sum(weight of PASS + warningCredit * weight of WARNING) / sum(weight of PASS + FAIL + WARNING) * 100. NOT VERIFIED and NOT APPLICABLE checks are excluded and reported separately as coverage = verified / (verified + NOT VERIFIED) * 100.",
+    "criticalFailBlocksDelivery": true
+  }
+}

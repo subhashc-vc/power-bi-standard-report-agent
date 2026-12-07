@@ -1,0 +1,177 @@
+{
+  "template": "visual-component-library",
+  "version": "1.0.0",
+  "canvas": { "width": 1920, "height": 1080 },
+  "pages": [
+    {
+      "name": "Cards and Slicers",
+      "kind": "standard",
+      "width": 1920,
+      "height": 1080,
+      "visuals": [
+        { "id": "header-background", "role": "background", "visualType": "shape", "x": 0, "y": 0, "width": 1920, "height": 72, "z": 100, "layer": "background", "purposePlaceholder": "Full-bleed header band behind logo, title and navigator" },
+        { "id": "footer-background", "role": "background", "visualType": "shape", "x": 0, "y": 1048, "width": 1920, "height": 32, "z": 101, "layer": "background", "purposePlaceholder": "Full-bleed footer band behind footer text and last refresh" },
+        { "id": "header-logo", "role": "header-logo", "visualType": "image", "x": 24, "y": 16, "width": 160, "height": 40, "z": 1000, "tabOrder": 1000, "purposePlaceholder": "<ORGANIZATION_LOGO_IMAGE>" },
+        { "id": "page-title", "role": "page-title", "visualType": "textbox", "x": 200, "y": 12, "width": 884, "height": 48, "z": 1001, "tabOrder": 2000, "purposePlaceholder": "<PAGE_TITLE_TEXT>" },
+        { "id": "page-navigator", "role": "page-navigator", "visualType": "pageNavigator", "x": 1100, "y": 16, "width": 796, "height": 40, "z": 5000, "tabOrder": 3000, "purposePlaceholder": "<PAGE_NAVIGATION> (page navigator example)" },
+        { "id": "slicer-small", "role": "slicer", "visualType": "slicer", "x": 24, "y": 88, "width": 220, "height": 80, "z": 1002, "tabOrder": 4000, "purposePlaceholder": "<DIMENSION_FIELD> (small dropdown slicer)" },
+        { "id": "slicer-medium", "role": "slicer", "visualType": "slicer", "x": 260, "y": 88, "width": 300, "height": 80, "z": 1003, "tabOrder": 5000, "purposePlaceholder": "<DIMENSION_FIELD> (medium dropdown slicer)" },
+        { "id": "slicer-large", "role": "slicer", "visualType": "slicer", "x": 576, "y": 88, "width": 360, "height": 80, "z": 1004, "tabOrder": 6000, "purposePlaceholder": "<DIMENSION_FIELD> (large dropdown slicer)" },
+        { "id": "slicer-date-range", "role": "slicer", "visualType": "slicer", "x": 952, "y": 88, "width": 400, "height": 80, "z": 1005, "tabOrder": 7000, "purposePlaceholder": "<DATE_FIELD> (date range slicer)" },
+        { "id": "reset-filters-button", "role": "button", "visualType": "actionButton", "x": 1736, "y": 108, "width": 160, "height": 40, "z": 5001, "tabOrder": 8000, "purposePlaceholder": "Reset filters (clear-all-slicers bookmark)" },
+        { "id": "card-small", "role": "kpi-card-small", "visualType": "cardVisual", "x": 24, "y": 184, "width": 220, "height": 120, "z": 1006, "tabOrder": 9000, "purposePlaceholder": "<KPI_MEASURE> (small card 220x120)" },
+        { "id": "card-medium", "role": "kpi-card-medium", "visualType": "cardVisual", "x": 260, "y": 184, "width": 360, "height": 144, "z": 1007, "tabOrder": 10000, "purposePlaceholder": "<KPI_MEASURE> (medium card 360x144)" },
+        { "id": "card-large", "role": "kpi-card-large", "visualType": "cardVisual", "x": 636, "y": 184, "width": 456, "height": 160, "z": 1008, "tabOrder": 11000, "purposePlaceholder": "<KPI_MEASURE> with <COMPARISON_MEASURE> (large card 456x160)" },
+        { "id": "kpi-visual", "role": "kpi-visual", "visualType": "kpi", "x": 1108, "y": 184, "width": 360, "height": 160, "z": 1009, "tabOrder": 12000, "purposePlaceholder": "<KPI_MEASURE> with <TARGET_MEASURE> and <TREND_AXIS_FIELD>" },
+        { "id": "slicer-list", "role": "slicer", "visualType": "slicer", "x": 24, "y": 360, "width": 300, "height": 336, "z": 1010, "tabOrder": 13000, "purposePlaceholder": "<DIMENSION_FIELD> (list slicer 300x336)" },
+        { "id": "multirow-card", "role": "multi-row-card", "visualType": "multiRowCard", "x": 340, "y": 360, "width": 456, "height": 288, "z": 1011, "tabOrder": 14000, "purposePlaceholder": "<ENTITY_FIELD> with <MEASURE_A>, <MEASURE_B>, <MEASURE_C>" },
+        { "id": "slicer-button", "role": "slicer", "visualType": "advancedSlicerVisual", "x": 812, "y": 360, "width": 928, "height": 80, "z": 1012, "tabOrder": 15000, "purposePlaceholder": "<CATEGORY_FIELD> (button slicer 928x80)" },
+        { "id": "slicer-relative-date", "role": "slicer", "visualType": "slicer", "x": 812, "y": 456, "width": 300, "height": 80, "z": 1013, "tabOrder": 16000, "purposePlaceholder": "<DATE_FIELD> (relative date slicer 300x80)" },
+        { "id": "slicer-numeric-range", "role": "slicer", "visualType": "slicer", "x": 1128, "y": 456, "width": 360, "height": 80, "z": 1014, "tabOrder": 17000, "purposePlaceholder": "<NUMERIC_FIELD> (numeric range slicer 360x80)" },
+        { "id": "footer-text", "role": "footer", "visualType": "textbox", "x": 24, "y": 1048, "width": 1200, "height": 32, "z": 1015, "tabOrder": 18000, "purposePlaceholder": "<FOOTER_TEXT>" },
+        { "id": "last-refresh", "role": "last-refresh", "visualType": "textbox", "x": 1296, "y": 1048, "width": 600, "height": 32, "z": 1016, "tabOrder": 19000, "purposePlaceholder": "<LAST_REFRESH_TIMESTAMP_MEASURE>" }
+      ]
+    },
+    {
+      "name": "Bar and Column Charts",
+      "kind": "standard",
+      "width": 1920,
+      "height": 1080,
+      "visuals": [
+        { "id": "header-background", "role": "background", "visualType": "shape", "x": 0, "y": 0, "width": 1920, "height": 72, "z": 100, "layer": "background", "purposePlaceholder": "Full-bleed header band behind logo, title and navigator" },
+        { "id": "footer-background", "role": "background", "visualType": "shape", "x": 0, "y": 1048, "width": 1920, "height": 32, "z": 101, "layer": "background", "purposePlaceholder": "Full-bleed footer band behind footer text and last refresh" },
+        { "id": "header-logo", "role": "header-logo", "visualType": "image", "x": 24, "y": 16, "width": 160, "height": 40, "z": 1000, "tabOrder": 1000, "purposePlaceholder": "<ORGANIZATION_LOGO_IMAGE>" },
+        { "id": "page-title", "role": "page-title", "visualType": "textbox", "x": 200, "y": 12, "width": 884, "height": 48, "z": 1001, "tabOrder": 2000, "purposePlaceholder": "<PAGE_TITLE_TEXT>" },
+        { "id": "page-navigator", "role": "page-navigator", "visualType": "pageNavigator", "x": 1100, "y": 16, "width": 796, "height": 40, "z": 5000, "tabOrder": 3000, "purposePlaceholder": "<PAGE_NAVIGATION>" },
+        { "id": "chart-clustered-bar", "role": "chart", "visualType": "clusteredBarChart", "x": 24, "y": 184, "width": 928, "height": 336, "z": 1002, "tabOrder": 4000, "purposePlaceholder": "<MEASURE> by <CATEGORY_FIELD> (clustered bar)" },
+        { "id": "chart-stacked-bar", "role": "chart", "visualType": "barChart", "x": 968, "y": 184, "width": 928, "height": 336, "z": 1003, "tabOrder": 5000, "purposePlaceholder": "<MEASURE> by <CATEGORY_FIELD> and <SERIES_FIELD> (stacked bar)" },
+        { "id": "chart-clustered-column", "role": "chart", "visualType": "clusteredColumnChart", "x": 24, "y": 536, "width": 928, "height": 336, "z": 1004, "tabOrder": 6000, "purposePlaceholder": "<MEASURE> by <DATE_OR_CATEGORY_FIELD> (clustered column)" },
+        { "id": "chart-stacked-column", "role": "chart", "visualType": "columnChart", "x": 968, "y": 536, "width": 928, "height": 336, "z": 1005, "tabOrder": 7000, "purposePlaceholder": "<MEASURE> by <DATE_OR_CATEGORY_FIELD> and <SERIES_FIELD> (stacked column)" },
+        { "id": "footer-text", "role": "footer", "visualType": "textbox", "x": 24, "y": 1048, "width": 1200, "height": 32, "z": 1006, "tabOrder": 8000, "purposePlaceholder": "<FOOTER_TEXT>" },
+        { "id": "last-refresh", "role": "last-refresh", "visualType": "textbox", "x": 1296, "y": 1048, "width": 600, "height": 32, "z": 1007, "tabOrder": 9000, "purposePlaceholder": "<LAST_REFRESH_TIMESTAMP_MEASURE>" }
+      ]
+    },
+    {
+      "name": "Line and Area Charts",
+      "kind": "standard",
+      "width": 1920,
+      "height": 1080,
+      "visuals": [
+        { "id": "header-background", "role": "background", "visualType": "shape", "x": 0, "y": 0, "width": 1920, "height": 72, "z": 100, "layer": "background", "purposePlaceholder": "Full-bleed header band behind logo, title and navigator" },
+        { "id": "footer-background", "role": "background", "visualType": "shape", "x": 0, "y": 1048, "width": 1920, "height": 32, "z": 101, "layer": "background", "purposePlaceholder": "Full-bleed footer band behind footer text and last refresh" },
+        { "id": "header-logo", "role": "header-logo", "visualType": "image", "x": 24, "y": 16, "width": 160, "height": 40, "z": 1000, "tabOrder": 1000, "purposePlaceholder": "<ORGANIZATION_LOGO_IMAGE>" },
+        { "id": "page-title", "role": "page-title", "visualType": "textbox", "x": 200, "y": 12, "width": 884, "height": 48, "z": 1001, "tabOrder": 2000, "purposePlaceholder": "<PAGE_TITLE_TEXT>" },
+        { "id": "page-navigator", "role": "page-navigator", "visualType": "pageNavigator", "x": 1100, "y": 16, "width": 796, "height": 40, "z": 5000, "tabOrder": 3000, "purposePlaceholder": "<PAGE_NAVIGATION>" },
+        { "id": "chart-line", "role": "chart", "visualType": "lineChart", "x": 24, "y": 184, "width": 928, "height": 336, "z": 1002, "tabOrder": 4000, "purposePlaceholder": "<MEASURE> over <DATE_HIERARCHY_FIELD> (line)" },
+        { "id": "chart-area", "role": "chart", "visualType": "areaChart", "x": 968, "y": 184, "width": 928, "height": 336, "z": 1003, "tabOrder": 5000, "purposePlaceholder": "<MEASURE> over <DATE_HIERARCHY_FIELD> (area)" },
+        { "id": "chart-stacked-area", "role": "chart", "visualType": "stackedAreaChart", "x": 24, "y": 536, "width": 928, "height": 336, "z": 1004, "tabOrder": 6000, "purposePlaceholder": "<MEASURE> over <DATE_HIERARCHY_FIELD> by <SERIES_FIELD> (stacked area)" },
+        { "id": "chart-combo", "role": "chart", "visualType": "lineClusteredColumnComboChart", "x": 968, "y": 536, "width": 928, "height": 336, "z": 1005, "tabOrder": 7000, "purposePlaceholder": "<COLUMN_MEASURE> and <LINE_MEASURE> by <DATE_OR_CATEGORY_FIELD> (combo)" },
+        { "id": "footer-text", "role": "footer", "visualType": "textbox", "x": 24, "y": 1048, "width": 1200, "height": 32, "z": 1006, "tabOrder": 8000, "purposePlaceholder": "<FOOTER_TEXT>" },
+        { "id": "last-refresh", "role": "last-refresh", "visualType": "textbox", "x": 1296, "y": 1048, "width": 600, "height": 32, "z": 1007, "tabOrder": 9000, "purposePlaceholder": "<LAST_REFRESH_TIMESTAMP_MEASURE>" }
+      ]
+    },
+    {
+      "name": "Part-to-Whole and Distribution",
+      "kind": "standard",
+      "width": 1920,
+      "height": 1080,
+      "visuals": [
+        { "id": "header-background", "role": "background", "visualType": "shape", "x": 0, "y": 0, "width": 1920, "height": 72, "z": 100, "layer": "background", "purposePlaceholder": "Full-bleed header band behind logo, title and navigator" },
+        { "id": "footer-background", "role": "background", "visualType": "shape", "x": 0, "y": 1048, "width": 1920, "height": 32, "z": 101, "layer": "background", "purposePlaceholder": "Full-bleed footer band behind footer text and last refresh" },
+        { "id": "header-logo", "role": "header-logo", "visualType": "image", "x": 24, "y": 16, "width": 160, "height": 40, "z": 1000, "tabOrder": 1000, "purposePlaceholder": "<ORGANIZATION_LOGO_IMAGE>" },
+        { "id": "page-title", "role": "page-title", "visualType": "textbox", "x": 200, "y": 12, "width": 884, "height": 48, "z": 1001, "tabOrder": 2000, "purposePlaceholder": "<PAGE_TITLE_TEXT>" },
+        { "id": "page-navigator", "role": "page-navigator", "visualType": "pageNavigator", "x": 1100, "y": 16, "width": 796, "height": 40, "z": 5000, "tabOrder": 3000, "purposePlaceholder": "<PAGE_NAVIGATION>" },
+        { "id": "chart-pie", "role": "chart", "visualType": "pieChart", "x": 24, "y": 184, "width": 456, "height": 336, "z": 1002, "tabOrder": 4000, "purposePlaceholder": "<MEASURE> by <CATEGORY_FIELD> (pie, 5 or fewer slices)" },
+        { "id": "chart-donut", "role": "chart", "visualType": "donutChart", "x": 496, "y": 184, "width": 456, "height": 336, "z": 1003, "tabOrder": 5000, "purposePlaceholder": "<MEASURE> by <CATEGORY_FIELD> (donut)" },
+        { "id": "chart-funnel", "role": "chart", "visualType": "funnel", "x": 968, "y": 184, "width": 456, "height": 336, "z": 1004, "tabOrder": 6000, "purposePlaceholder": "<MEASURE> by <STAGE_FIELD> (funnel)" },
+        { "id": "chart-treemap", "role": "chart", "visualType": "treemap", "x": 1440, "y": 184, "width": 456, "height": 336, "z": 1005, "tabOrder": 7000, "purposePlaceholder": "<MEASURE> by <CATEGORY_FIELD> (treemap)" },
+        { "id": "chart-scatter", "role": "chart", "visualType": "scatterChart", "x": 24, "y": 536, "width": 928, "height": 336, "z": 1006, "tabOrder": 8000, "purposePlaceholder": "<X_MEASURE> vs <Y_MEASURE> by <ENTITY_FIELD> (scatter)" },
+        { "id": "chart-waterfall", "role": "chart", "visualType": "waterfallChart", "x": 968, "y": 536, "width": 928, "height": 336, "z": 1007, "tabOrder": 9000, "purposePlaceholder": "<MEASURE> change by <CATEGORY_FIELD> (waterfall)" },
+        { "id": "footer-text", "role": "footer", "visualType": "textbox", "x": 24, "y": 1048, "width": 1200, "height": 32, "z": 1008, "tabOrder": 10000, "purposePlaceholder": "<FOOTER_TEXT>" },
+        { "id": "last-refresh", "role": "last-refresh", "visualType": "textbox", "x": 1296, "y": 1048, "width": 600, "height": 32, "z": 1009, "tabOrder": 11000, "purposePlaceholder": "<LAST_REFRESH_TIMESTAMP_MEASURE>" }
+      ]
+    },
+    {
+      "name": "Ribbon Map and Gauge",
+      "kind": "standard",
+      "width": 1920,
+      "height": 1080,
+      "visuals": [
+        { "id": "header-background", "role": "background", "visualType": "shape", "x": 0, "y": 0, "width": 1920, "height": 72, "z": 100, "layer": "background", "purposePlaceholder": "Full-bleed header band behind logo, title and navigator" },
+        { "id": "footer-background", "role": "background", "visualType": "shape", "x": 0, "y": 1048, "width": 1920, "height": 32, "z": 101, "layer": "background", "purposePlaceholder": "Full-bleed footer band behind footer text and last refresh" },
+        { "id": "header-logo", "role": "header-logo", "visualType": "image", "x": 24, "y": 16, "width": 160, "height": 40, "z": 1000, "tabOrder": 1000, "purposePlaceholder": "<ORGANIZATION_LOGO_IMAGE>" },
+        { "id": "page-title", "role": "page-title", "visualType": "textbox", "x": 200, "y": 12, "width": 884, "height": 48, "z": 1001, "tabOrder": 2000, "purposePlaceholder": "<PAGE_TITLE_TEXT>" },
+        { "id": "page-navigator", "role": "page-navigator", "visualType": "pageNavigator", "x": 1100, "y": 16, "width": 796, "height": 40, "z": 5000, "tabOrder": 3000, "purposePlaceholder": "<PAGE_NAVIGATION>" },
+        { "id": "chart-ribbon", "role": "chart", "visualType": "ribbonChart", "x": 24, "y": 184, "width": 928, "height": 336, "z": 1002, "tabOrder": 4000, "purposePlaceholder": "<MEASURE> by <DATE_FIELD> and <SERIES_FIELD> (ribbon)" },
+        { "id": "chart-map", "role": "chart", "visualType": "azureMap", "x": 968, "y": 184, "width": 928, "height": 336, "z": 1003, "tabOrder": 5000, "purposePlaceholder": "<MEASURE> by <LOCATION_FIELD> (Azure map)" },
+        { "id": "chart-gauge", "role": "chart", "visualType": "gauge", "x": 24, "y": 536, "width": 360, "height": 240, "z": 1004, "tabOrder": 6000, "purposePlaceholder": "<MEASURE> against <TARGET_MEASURE> (gauge)" },
+        { "id": "footer-text", "role": "footer", "visualType": "textbox", "x": 24, "y": 1048, "width": 1200, "height": 32, "z": 1005, "tabOrder": 7000, "purposePlaceholder": "<FOOTER_TEXT>" },
+        { "id": "last-refresh", "role": "last-refresh", "visualType": "textbox", "x": 1296, "y": 1048, "width": 600, "height": 32, "z": 1006, "tabOrder": 8000, "purposePlaceholder": "<LAST_REFRESH_TIMESTAMP_MEASURE>" }
+      ]
+    },
+    {
+      "name": "Tables and Matrices",
+      "kind": "standard",
+      "width": 1920,
+      "height": 1080,
+      "visuals": [
+        { "id": "header-background", "role": "background", "visualType": "shape", "x": 0, "y": 0, "width": 1920, "height": 72, "z": 100, "layer": "background", "purposePlaceholder": "Full-bleed header band behind logo, title and navigator" },
+        { "id": "footer-background", "role": "background", "visualType": "shape", "x": 0, "y": 1048, "width": 1920, "height": 32, "z": 101, "layer": "background", "purposePlaceholder": "Full-bleed footer band behind footer text and last refresh" },
+        { "id": "header-logo", "role": "header-logo", "visualType": "image", "x": 24, "y": 16, "width": 160, "height": 40, "z": 1000, "tabOrder": 1000, "purposePlaceholder": "<ORGANIZATION_LOGO_IMAGE>" },
+        { "id": "page-title", "role": "page-title", "visualType": "textbox", "x": 200, "y": 12, "width": 884, "height": 48, "z": 1001, "tabOrder": 2000, "purposePlaceholder": "<PAGE_TITLE_TEXT>" },
+        { "id": "page-navigator", "role": "page-navigator", "visualType": "pageNavigator", "x": 1100, "y": 16, "width": 796, "height": 40, "z": 5000, "tabOrder": 3000, "purposePlaceholder": "<PAGE_NAVIGATION>" },
+        { "id": "table-example", "role": "table", "visualType": "tableEx", "x": 24, "y": 184, "width": 1872, "height": 336, "z": 1002, "tabOrder": 4000, "purposePlaceholder": "<ENTITY_FIELD> with <MEASURE_A>, <MEASURE_B>, <MEASURE_C> (table)" },
+        { "id": "matrix-example", "role": "matrix", "visualType": "pivotTable", "x": 24, "y": 536, "width": 1872, "height": 336, "z": 1003, "tabOrder": 5000, "purposePlaceholder": "Rows <ROW_FIELD>, columns <COLUMN_FIELD>, values <MEASURE> (matrix)" },
+        { "id": "footer-text", "role": "footer", "visualType": "textbox", "x": 24, "y": 1048, "width": 1200, "height": 32, "z": 1004, "tabOrder": 6000, "purposePlaceholder": "<FOOTER_TEXT>" },
+        { "id": "last-refresh", "role": "last-refresh", "visualType": "textbox", "x": 1296, "y": 1048, "width": 600, "height": 32, "z": 1005, "tabOrder": 7000, "purposePlaceholder": "<LAST_REFRESH_TIMESTAMP_MEASURE>" }
+      ]
+    },
+    {
+      "name": "Decomposition Tree",
+      "kind": "standard",
+      "width": 1920,
+      "height": 1080,
+      "visuals": [
+        { "id": "header-background", "role": "background", "visualType": "shape", "x": 0, "y": 0, "width": 1920, "height": 72, "z": 100, "layer": "background", "purposePlaceholder": "Full-bleed header band behind logo, title and navigator" },
+        { "id": "footer-background", "role": "background", "visualType": "shape", "x": 0, "y": 1048, "width": 1920, "height": 32, "z": 101, "layer": "background", "purposePlaceholder": "Full-bleed footer band behind footer text and last refresh" },
+        { "id": "header-logo", "role": "header-logo", "visualType": "image", "x": 24, "y": 16, "width": 160, "height": 40, "z": 1000, "tabOrder": 1000, "purposePlaceholder": "<ORGANIZATION_LOGO_IMAGE>" },
+        { "id": "page-title", "role": "page-title", "visualType": "textbox", "x": 200, "y": 12, "width": 884, "height": 48, "z": 1001, "tabOrder": 2000, "purposePlaceholder": "<PAGE_TITLE_TEXT>" },
+        { "id": "page-navigator", "role": "page-navigator", "visualType": "pageNavigator", "x": 1100, "y": 16, "width": 796, "height": 40, "z": 5000, "tabOrder": 3000, "purposePlaceholder": "<PAGE_NAVIGATION>" },
+        { "id": "decomposition-tree", "role": "chart", "visualType": "decompositionTreeVisual", "x": 24, "y": 184, "width": 1872, "height": 688, "z": 1002, "tabOrder": 4000, "purposePlaceholder": "Analyze <MEASURE> explained by <DIMENSION_FIELD_1>, <DIMENSION_FIELD_2>, <DIMENSION_FIELD_3>" },
+        { "id": "footer-text", "role": "footer", "visualType": "textbox", "x": 24, "y": 1048, "width": 1200, "height": 32, "z": 1003, "tabOrder": 5000, "purposePlaceholder": "<FOOTER_TEXT>" },
+        { "id": "last-refresh", "role": "last-refresh", "visualType": "textbox", "x": 1296, "y": 1048, "width": 600, "height": 32, "z": 1004, "tabOrder": 6000, "purposePlaceholder": "<LAST_REFRESH_TIMESTAMP_MEASURE>" }
+      ]
+    },
+    {
+      "name": "Key Influencers and Components",
+      "kind": "standard",
+      "width": 1920,
+      "height": 1080,
+      "visuals": [
+        { "id": "header-background", "role": "background", "visualType": "shape", "x": 0, "y": 0, "width": 1920, "height": 72, "z": 100, "layer": "background", "purposePlaceholder": "Full-bleed header band behind logo, title and navigator" },
+        { "id": "footer-background", "role": "background", "visualType": "shape", "x": 0, "y": 1048, "width": 1920, "height": 32, "z": 101, "layer": "background", "purposePlaceholder": "Full-bleed footer band behind footer text and last refresh" },
+        { "id": "header-logo", "role": "header-logo", "visualType": "image", "x": 24, "y": 16, "width": 160, "height": 40, "z": 1000, "tabOrder": 1000, "purposePlaceholder": "<ORGANIZATION_LOGO_IMAGE>" },
+        { "id": "page-title", "role": "page-title", "visualType": "textbox", "x": 200, "y": 12, "width": 884, "height": 48, "z": 1001, "tabOrder": 2000, "purposePlaceholder": "<PAGE_TITLE_TEXT>" },
+        { "id": "page-navigator", "role": "page-navigator", "visualType": "pageNavigator", "x": 1100, "y": 16, "width": 796, "height": 40, "z": 5000, "tabOrder": 3000, "purposePlaceholder": "<PAGE_NAVIGATION>" },
+        { "id": "key-influencers", "role": "chart", "visualType": "keyDriversVisual", "x": 24, "y": 184, "width": 928, "height": 688, "z": 1002, "tabOrder": 4000, "purposePlaceholder": "Analyze <TARGET_FIELD> explained by <EXPLANATORY_FIELDS>" },
+        { "id": "text-box-example", "role": "text-box", "visualType": "textbox", "x": 968, "y": 184, "width": 456, "height": 48, "z": 1003, "tabOrder": 5000, "purposePlaceholder": "<SECTION_HEADING_TEXT> (text box example)" },
+        { "id": "action-button-example", "role": "button", "visualType": "actionButton", "x": 968, "y": 248, "width": 160, "height": 40, "z": 5001, "tabOrder": 6000, "purposePlaceholder": "<BUTTON_LABEL> (button example)" },
+        { "id": "image-example", "role": "image", "visualType": "image", "x": 1144, "y": 248, "width": 160, "height": 40, "z": 1004, "tabOrder": 7000, "purposePlaceholder": "<IMAGE_RESOURCE> (image example)" },
+        { "id": "bookmark-navigator-example", "role": "bookmark-navigator", "visualType": "bookmarkNavigator", "x": 968, "y": 304, "width": 796, "height": 40, "z": 5002, "tabOrder": 8000, "purposePlaceholder": "<BOOKMARK_GROUP> (bookmark navigator example)" },
+        { "id": "shape-example", "role": "shape", "visualType": "shape", "x": 968, "y": 360, "width": 456, "height": 336, "z": 1005, "tabOrder": 9000, "purposePlaceholder": "<SHAPE_PURPOSE> (shape example, for example a section panel)" },
+        { "id": "footer-text", "role": "footer", "visualType": "textbox", "x": 24, "y": 1048, "width": 1200, "height": 32, "z": 1006, "tabOrder": 10000, "purposePlaceholder": "<FOOTER_TEXT>" },
+        { "id": "last-refresh", "role": "last-refresh", "visualType": "textbox", "x": 1296, "y": 1048, "width": 600, "height": 32, "z": 1007, "tabOrder": 11000, "purposePlaceholder": "<LAST_REFRESH_TIMESTAMP_MEASURE>" }
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "kind": "tooltip",
+      "width": 320,
+      "height": 240,
+      "visuals": [
+        { "id": "tooltip-title", "role": "page-title", "visualType": "textbox", "x": 16, "y": 16, "width": 288, "height": 32, "z": 1000, "tabOrder": 1000, "purposePlaceholder": "<TOOLTIP_TITLE_FIELD>" },
+        { "id": "tooltip-kpi", "role": "kpi-card", "visualType": "cardVisual", "x": 16, "y": 64, "width": 288, "height": 160, "z": 1001, "tabOrder": 2000, "purposePlaceholder": "<TOOLTIP_KPI_MEASURE>" }
+      ]
+    }
+  ]
+}

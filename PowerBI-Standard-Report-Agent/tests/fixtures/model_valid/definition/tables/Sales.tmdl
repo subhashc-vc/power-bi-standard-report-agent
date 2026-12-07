@@ -1,0 +1,46 @@
+table Sales
+	lineageTag: 11111111-1111-1111-1111-111111111111
+
+	/// Total posted sales amount in USD. Sums Sales[Amount] under the current filter context. Unit: US dollars.
+	measure 'Total Sales' = SUM(Sales[Amount])
+		formatString: $#,##0.00
+		displayFolder: 01 - Base Measures
+
+	/// Sales as a share of the project budget in the current filter context. Returns blank when the budget is zero or blank. Unit: percent.
+	measure 'Sales % of Budget' =
+			VAR _sales = [Total Sales]
+			VAR _budget = SUM(Project[Budget])
+			RETURN
+				DIVIDE(_sales, _budget)
+		formatString: 0.0%
+		displayFolder: 02 - Financial\Budget
+
+	/// Text caption describing the sales total, used as a dynamic visual title. Returns text, not a number.
+	measure 'Sales Title' = "Sales: " & FORMAT([Total Sales], "$#,##0")
+		displayFolder: 08 - Dynamic Titles
+
+	column Amount
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Amount
+		formatString: #,##0.00
+
+	column ProjectKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProjectKey
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+					Source = #table({"Amount"}, {})
+				in
+					Source

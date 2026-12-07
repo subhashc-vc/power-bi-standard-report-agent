@@ -1,0 +1,4 @@
+{
+  "$comment": "Approved exception records. A record suppresses a FAIL or WARNING for the matching check (status becomes NOT APPLICABLE and the record is shown in reports). Required fields: checkId, reason, approvedBy, approvedOn (YYYY-MM-DD). Optional: page (display name or '*'), object (visual or model object name or '*'), expires (YYYY-MM-DD). Expired or incomplete records are ignored. Add records only through a reviewed pull request.",
+  "exceptions": []
+}

@@ -1,0 +1,330 @@
+{
+  "$comment": "Machine-readable visual standards. Dimensions are design targets in canvas pixels (tier: recommended) unless a visual group says otherwise. Property names were verified with `powerbi-report-author formatting describe-object` against the installed CLI metadata. Numeric values that originate in design-tokens.json are referenced with expectedRef instead of being repeated.",
+  "version": "1.0.0",
+  "pbirSchemas": {
+    "visualContainer": "2.9.0",
+    "page": "2.1.0",
+    "report": "3.3.0",
+    "note": "Pinned versions observed from the installed powerbi-report-author scaffold and skill references. Always run `powerbi-report-author validate` for authoritative schema validation."
+  },
+  "groups": {
+    "dataVisuals": [
+      "cardVisual", "card", "multiRowCard", "kpi", "clusteredBarChart", "barChart", "hundredPercentStackedBarChart",
+      "clusteredColumnChart", "columnChart", "hundredPercentStackedColumnChart", "lineChart", "areaChart",
+      "stackedAreaChart", "hundredPercentStackedAreaChart", "lineClusteredColumnComboChart", "lineStackedColumnComboChart",
+      "pieChart", "donutChart", "scatterChart", "waterfallChart", "funnel", "ribbonChart", "treemap", "tableEx",
+      "pivotTable", "gauge", "azureMap", "map", "filledMap", "decompositionTreeVisual", "keyDriversVisual"
+    ],
+    "cards": ["cardVisual", "card", "multiRowCard", "kpi"],
+    "slicers": ["slicer", "advancedSlicerVisual", "listSlicer", "textSlicer"],
+    "cartesianCharts": [
+      "clusteredBarChart", "barChart", "hundredPercentStackedBarChart", "clusteredColumnChart", "columnChart",
+      "hundredPercentStackedColumnChart", "lineChart", "areaChart", "stackedAreaChart", "hundredPercentStackedAreaChart",
+      "lineClusteredColumnComboChart", "lineStackedColumnComboChart", "waterfallChart", "ribbonChart", "scatterChart"
+    ],
+    "barColumnCharts": [
+      "clusteredBarChart", "barChart", "hundredPercentStackedBarChart", "clusteredColumnChart", "columnChart",
+      "hundredPercentStackedColumnChart"
+    ],
+    "dataLabelTypes": [
+      "clusteredBarChart", "barChart", "hundredPercentStackedBarChart", "clusteredColumnChart", "columnChart",
+      "hundredPercentStackedColumnChart", "lineChart", "areaChart", "stackedAreaChart", "hundredPercentStackedAreaChart",
+      "lineClusteredColumnComboChart", "lineStackedColumnComboChart", "waterfallChart", "ribbonChart",
+      "pieChart", "donutChart", "funnel", "treemap"
+    ],
+    "lineAreaCharts": ["lineChart", "areaChart", "stackedAreaChart", "hundredPercentStackedAreaChart"],
+    "tables": ["tableEx"],
+    "matrices": ["pivotTable"],
+    "chromeVisuals": ["textbox", "shape", "basicShape", "image", "actionButton", "pageNavigator", "bookmarkNavigator"],
+    "decorativeAllowedWithoutTitle": ["textbox", "shape", "basicShape", "image", "actionButton", "pageNavigator", "bookmarkNavigator"],
+    "overlapAllowedTypes": ["shape", "basicShape", "image", "textbox"],
+    "slicerStyleDiscriminator": "objects.data.mode (Dropdown | Basic | Between | Before | After | Relative...) - verify exact enum with `formatting describe-property slicer data mode`; style cannot be inferred from visualType alone."
+  },
+  "sizeVariants": {
+    "kpiCard": {
+      "small": { "width": 220, "height": 120 },
+      "medium": { "width": 360, "height": 144 },
+      "large": { "width": 456, "height": 160 },
+      "defaultHeight": 144,
+      "equalHeightWithinRow": true,
+      "tier": "mandatory"
+    },
+    "slicer": {
+      "small": { "width": 220, "height": 80 },
+      "medium": { "width": 300, "height": 80 },
+      "large": { "width": 360, "height": 80 },
+      "dateRange": { "width": 400, "height": 80 },
+      "tier": "recommended"
+    },
+    "barColumnLine": {
+      "minimum": { "width": 456, "height": 300 },
+      "standard": { "width": 928, "height": 336 },
+      "large": { "width": 1400, "height": 450 },
+      "tier": "recommended"
+    },
+    "tableMatrix": {
+      "recommendedMinimum": { "width": 928, "height": 280 },
+      "tier": "recommended"
+    }
+  },
+  "visualTypes": {
+    "newCard": { "displayName": "New Card", "pbir": ["cardVisual"], "min": [220, 120], "recommended": [360, 144], "maxPractical": [928, 160], "variants": "kpiCard" },
+    "classicCard": { "displayName": "Classic Card", "pbir": ["card"], "min": [220, 120], "recommended": [360, 144], "maxPractical": [456, 160], "variants": "kpiCard", "note": "Legacy visual; prefer New Card for new work." },
+    "multiRowCard": { "displayName": "Multi-row Card", "pbir": ["multiRowCard"], "min": [360, 200], "recommended": [456, 288], "maxPractical": [928, 480] },
+    "kpi": { "displayName": "KPI visual", "pbir": ["kpi"], "min": [220, 144], "recommended": [360, 160], "maxPractical": [456, 240] },
+    "slicerDropdown": { "displayName": "Dropdown slicer", "pbir": ["slicer"], "min": [220, 80], "recommended": [300, 80], "maxPractical": [360, 80], "variants": "slicer" },
+    "slicerList": { "displayName": "List slicer", "pbir": ["slicer", "listSlicer"], "min": [220, 160], "recommended": [300, 336], "maxPractical": [360, 688] },
+    "slicerButton": { "displayName": "Button slicer", "pbir": ["advancedSlicerVisual"], "min": [220, 80], "recommended": [928, 80], "maxPractical": [1872, 80] },
+    "slicerDateRange": { "displayName": "Date range slicer", "pbir": ["slicer"], "min": [400, 80], "recommended": [400, 80], "maxPractical": [400, 80], "variants": "slicer" },
+    "slicerRelativeDate": { "displayName": "Relative date slicer", "pbir": ["slicer"], "min": [300, 80], "recommended": [300, 80], "maxPractical": [400, 80] },
+    "slicerNumericRange": { "displayName": "Numeric range slicer", "pbir": ["slicer"], "min": [300, 80], "recommended": [360, 80], "maxPractical": [400, 80] },
+    "clusteredBar": { "displayName": "Clustered bar chart", "pbir": ["clusteredBarChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "stackedBar": { "displayName": "Stacked bar chart", "pbir": ["barChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "hundredStackedBar": { "displayName": "100% stacked bar chart", "pbir": ["hundredPercentStackedBarChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "clusteredColumn": { "displayName": "Clustered column chart", "pbir": ["clusteredColumnChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "stackedColumn": { "displayName": "Stacked column chart", "pbir": ["columnChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "hundredStackedColumn": { "displayName": "100% stacked column chart", "pbir": ["hundredPercentStackedColumnChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "line": { "displayName": "Line chart", "pbir": ["lineChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "area": { "displayName": "Area chart", "pbir": ["areaChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "stackedArea": { "displayName": "Stacked area chart", "pbir": ["stackedAreaChart", "hundredPercentStackedAreaChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "lineColumnCombo": { "displayName": "Line and column combo chart", "pbir": ["lineClusteredColumnComboChart", "lineStackedColumnComboChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450], "variants": "barColumnLine" },
+    "pie": { "displayName": "Pie chart", "pbir": ["pieChart"], "min": [300, 300], "recommended": [456, 336], "maxPractical": [700, 500] },
+    "donut": { "displayName": "Donut chart", "pbir": ["donutChart"], "min": [300, 300], "recommended": [456, 336], "maxPractical": [700, 500] },
+    "scatter": { "displayName": "Scatter chart", "pbir": ["scatterChart"], "min": [456, 336], "recommended": [928, 336], "maxPractical": [1400, 688] },
+    "bubble": { "displayName": "Bubble chart", "pbir": ["scatterChart"], "min": [456, 336], "recommended": [928, 336], "maxPractical": [1400, 688], "note": "A bubble chart is a scatterChart with the Size role bound." },
+    "waterfall": { "displayName": "Waterfall chart", "pbir": ["waterfallChart"], "min": [456, 300], "recommended": [928, 336], "maxPractical": [1400, 450] },
+    "funnel": { "displayName": "Funnel chart", "pbir": ["funnel"], "min": [360, 300], "recommended": [456, 336], "maxPractical": [928, 688] },
+    "ribbon": { "displayName": "Ribbon chart", "pbir": ["ribbonChart"], "min": [600, 300], "recommended": [928, 336], "maxPractical": [1400, 450] },
+    "treemap": { "displayName": "Treemap", "pbir": ["treemap"], "min": [456, 300], "recommended": [456, 336], "maxPractical": [928, 688] },
+    "table": { "displayName": "Table", "pbir": ["tableEx"], "min": [928, 280], "recommended": [1872, 336], "maxPractical": [1872, 848], "variants": "tableMatrix" },
+    "matrix": { "displayName": "Matrix", "pbir": ["pivotTable"], "min": [928, 280], "recommended": [1872, 336], "maxPractical": [1872, 848], "variants": "tableMatrix" },
+    "gauge": { "displayName": "Gauge", "pbir": ["gauge"], "min": [300, 200], "recommended": [360, 240], "maxPractical": [456, 336] },
+    "map": { "displayName": "Map and Azure Maps", "pbir": ["azureMap"], "min": [456, 336], "recommended": [928, 336], "maxPractical": [1872, 688], "note": "Legacy `map` and `filledMap` are deprecated in the CLI catalog in favor of azureMap." },
+    "decompositionTree": { "displayName": "Decomposition tree", "pbir": ["decompositionTreeVisual"], "min": [928, 400], "recommended": [1872, 688], "maxPractical": [1872, 848] },
+    "keyInfluencers": { "displayName": "Key influencers", "pbir": ["keyDriversVisual"], "min": [928, 400], "recommended": [928, 688], "maxPractical": [1872, 848] },
+    "textBox": { "displayName": "Text box", "pbir": ["textbox"], "min": [100, 32], "recommended": [456, 48], "maxPractical": [1872, 160] },
+    "shape": { "displayName": "Shapes", "pbir": ["shape", "basicShape"], "min": [8, 8], "recommended": [456, 336], "maxPractical": [1920, 1080] },
+    "image": { "displayName": "Images", "pbir": ["image"], "min": [24, 24], "recommended": [160, 40], "maxPractical": [456, 336], "note": "The header logo slot is 160 x 40." },
+    "button": { "displayName": "Buttons", "pbir": ["actionButton"], "min": [100, 32], "recommended": [160, 40], "maxPractical": [240, 48] },
+    "pageNavigator": { "displayName": "Page navigator", "pbir": ["pageNavigator"], "min": [400, 32], "recommended": [796, 40], "maxPractical": [1872, 48] },
+    "bookmarkNavigator": { "displayName": "Bookmark navigator", "pbir": ["bookmarkNavigator"], "min": [400, 32], "recommended": [796, 40], "maxPractical": [1872, 48] },
+    "tooltipPage": { "displayName": "Report page tooltip", "pbir": [], "min": [320, 240], "recommended": [320, 240], "maxPractical": [480, 360], "note": "A tooltip is a page, not a visual. Page size is exempt from the 1920 x 1080 rule." }
+  },
+  "formattingRules": [
+    {
+      "id": "VC-TITLE-FONT-SIZE", "appliesTo": "dataVisuals", "scope": "visualContainerObjects", "object": "title", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.visualTitle.size", "severity": "major", "tier": "mandatory",
+      "description": "Visual title font size."
+    },
+    {
+      "id": "VC-TITLE-FONT-FAMILY", "appliesTo": "dataVisuals", "scope": "visualContainerObjects", "object": "title", "property": "fontFamily",
+      "kind": "fontFamily", "expectedRef": "typography.allowedFontFamilies", "severity": "major", "tier": "mandatory",
+      "description": "Visual title font family."
+    },
+    {
+      "id": "VC-SUBTITLE-FONT-SIZE", "appliesTo": "dataVisuals", "scope": "visualContainerObjects", "object": "subTitle", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.visualSubtitle.size", "severity": "minor", "tier": "mandatory",
+      "description": "Visual subtitle font size when a subtitle is used."
+    },
+    {
+      "id": "VC-BORDER-RADIUS", "appliesTo": "dataVisuals", "scope": "visualContainerObjects", "object": "border", "property": "radius",
+      "kind": "number", "expectedRef": "surfaces.visualCornerRadius", "severity": "minor", "tier": "mandatory",
+      "description": "Visual corner radius."
+    },
+    {
+      "id": "VC-BORDER-WIDTH", "appliesTo": "dataVisuals", "scope": "visualContainerObjects", "object": "border", "property": "width",
+      "kind": "number", "expectedRef": "surfaces.visualBorderWidth", "severity": "minor", "tier": "mandatory",
+      "description": "Visual border thickness."
+    },
+    {
+      "id": "VC-BORDER-COLOR", "appliesTo": "dataVisuals", "scope": "visualContainerObjects", "object": "border", "property": "color",
+      "kind": "color", "expectedRef": "surfaces.visualBorderColor", "severity": "minor", "tier": "mandatory",
+      "description": "Visual border color."
+    },
+    {
+      "id": "VC-BACKGROUND-COLOR", "appliesTo": "dataVisuals", "scope": "visualContainerObjects", "object": "background", "property": "color",
+      "kind": "color", "expectedRef": "surfaces.visualBackground", "severity": "minor", "tier": "mandatory",
+      "description": "Visual background color."
+    },
+    {
+      "id": "VC-SHADOW-OFF", "appliesTo": "dataVisuals", "scope": "visualContainerObjects", "object": "dropShadow", "property": "show",
+      "kind": "bool", "expected": false, "severity": "minor", "tier": "mandatory",
+      "description": "Default drop shadow must be off."
+    },
+    {
+      "id": "CARD-VALUE-SIZE", "appliesTo": ["cardVisual"], "scope": "objects", "object": "value", "property": "fontSize",
+      "kind": "fontSizeRange", "minRef": "typography.components.kpiCalloutValue.minSize", "maxRef": "typography.components.kpiCalloutValue.maxSize",
+      "defaultRef": "typography.components.kpiCalloutValue.size", "severity": "major", "tier": "mandatory",
+      "description": "KPI callout value must be 36-44 pt (default 40)."
+    },
+    {
+      "id": "CARD-VALUE-FONT", "appliesTo": ["cardVisual"], "scope": "objects", "object": "value", "property": "fontFamily",
+      "kind": "fontFamily", "expectedRef": "typography.allowedFontFamilies", "severity": "major", "tier": "mandatory",
+      "description": "KPI callout value font family."
+    },
+    {
+      "id": "CARD-LABEL-SIZE", "appliesTo": ["cardVisual"], "scope": "objects", "object": "label", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.kpiCategoryLabel.size", "severity": "major", "tier": "mandatory",
+      "description": "KPI category label font size."
+    },
+    {
+      "id": "CARD-REFLABEL-VALUE-SIZE", "appliesTo": ["cardVisual"], "scope": "objects", "object": "referenceLabelValue", "property": "valueFontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.kpiReferenceLabel.size", "severity": "minor", "tier": "mandatory",
+      "description": "KPI reference label value font size."
+    },
+    {
+      "id": "CARD-REFLABEL-TITLE-SIZE", "appliesTo": ["cardVisual"], "scope": "objects", "object": "referenceLabelTitle", "property": "titleFontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.kpiReferenceLabel.size", "severity": "minor", "tier": "mandatory",
+      "description": "KPI reference label title font size."
+    },
+    {
+      "id": "CARD-REFLABEL-DETAIL-SIZE", "appliesTo": ["cardVisual"], "scope": "objects", "object": "referenceLabelDetail", "property": "detailFontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.kpiReferenceLabel.size", "severity": "minor", "tier": "mandatory",
+      "description": "KPI reference label detail font size."
+    },
+    {
+      "id": "SLICER-HEADER-SIZE", "appliesTo": ["slicer"], "scope": "objects", "object": "header", "property": "textSize",
+      "kind": "fontSize", "expectedRef": "typography.components.slicerTitle.size", "severity": "major", "tier": "mandatory",
+      "description": "Slicer title font size."
+    },
+    {
+      "id": "SLICER-HEADER-FONT", "appliesTo": ["slicer"], "scope": "objects", "object": "header", "property": "fontFamily",
+      "kind": "fontFamily", "expectedRef": "typography.allowedFontFamilies", "severity": "major", "tier": "mandatory",
+      "description": "Slicer title font family."
+    },
+    {
+      "id": "SLICER-ITEMS-SIZE", "appliesTo": ["slicer"], "scope": "objects", "object": "items", "property": "textSize",
+      "kind": "fontSize", "expectedRef": "typography.components.slicerValues.size", "severity": "major", "tier": "mandatory",
+      "description": "Slicer value font size."
+    },
+    {
+      "id": "SLICER-ITEMS-FONT", "appliesTo": ["slicer"], "scope": "objects", "object": "items", "property": "fontFamily",
+      "kind": "fontFamily", "expectedRef": "typography.allowedFontFamilies", "severity": "major", "tier": "mandatory",
+      "description": "Slicer value font family."
+    },
+    {
+      "id": "CHART-CATAXIS-LABEL-SIZE", "appliesTo": "cartesianCharts", "scope": "objects", "object": "categoryAxis", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.xAxisLabels.size", "severity": "major", "tier": "mandatory",
+      "description": "X-axis (category axis) label font size."
+    },
+    {
+      "id": "CHART-CATAXIS-TITLE-SIZE", "appliesTo": "cartesianCharts", "scope": "objects", "object": "categoryAxis", "property": "titleFontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.xAxisTitle.size", "severity": "minor", "tier": "mandatory",
+      "description": "X-axis title font size."
+    },
+    {
+      "id": "CHART-VALAXIS-LABEL-SIZE", "appliesTo": "cartesianCharts", "scope": "objects", "object": "valueAxis", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.yAxisLabels.size", "severity": "major", "tier": "mandatory",
+      "description": "Y-axis (value axis) label font size."
+    },
+    {
+      "id": "CHART-VALAXIS-TITLE-SIZE", "appliesTo": "cartesianCharts", "scope": "objects", "object": "valueAxis", "property": "titleFontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.yAxisTitle.size", "severity": "minor", "tier": "mandatory",
+      "description": "Y-axis title font size."
+    },
+    {
+      "id": "CHART-DATALABEL-SIZE", "appliesTo": "dataLabelTypes", "scope": "objects", "object": "labels", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.dataLabels.size", "severity": "major", "tier": "mandatory",
+      "description": "Data label font size."
+    },
+    {
+      "id": "CHART-LEGEND-SIZE", "appliesTo": "cartesianCharts", "scope": "objects", "object": "legend", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.legendValues.size", "severity": "major", "tier": "mandatory",
+      "description": "Legend value font size."
+    },
+    {
+      "id": "CHART-VALAXIS-GRIDLINE-COLOR", "appliesTo": "cartesianCharts", "scope": "objects", "object": "valueAxis", "property": "gridlineColor",
+      "kind": "color", "expectedRef": "colors.border", "severity": "minor", "tier": "mandatory",
+      "description": "Gridline color."
+    },
+    {
+      "id": "CHART-CATAXIS-INNER-PADDING", "appliesTo": "barColumnCharts", "scope": "objects", "object": "categoryAxis", "property": "innerPadding",
+      "kind": "number", "expected": 25, "severity": "info", "tier": "recommended",
+      "description": "Space between categories target of 25 percent."
+    },
+    {
+      "id": "CHART-VALAXIS-START", "appliesTo": "barColumnCharts", "scope": "objects", "object": "valueAxis", "property": "start",
+      "kind": "number", "expected": 0, "severity": "major", "tier": "mandatory", "absentMeansPass": true,
+      "description": "Bar and column value axis must start at zero (an absent property means automatic, which starts at zero for these charts)."
+    },
+    {
+      "id": "CHART-LEGEND-POSITION", "appliesTo": "cartesianCharts", "scope": "objects", "object": "legend", "property": "position",
+      "kind": "enumIn", "expectedList": ["Top", "TopCenter", "TopRight"], "severity": "info", "tier": "recommended",
+      "description": "Legend position is Top where a legend is shown."
+    },
+    {
+      "id": "TABLE-HEADER-SIZE", "appliesTo": ["tableEx"], "scope": "objects", "object": "columnHeaders", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.tableHeaders.size", "severity": "major", "tier": "mandatory",
+      "description": "Table column header font size."
+    },
+    {
+      "id": "TABLE-HEADER-BACK", "appliesTo": ["tableEx", "pivotTable"], "scope": "objects", "object": "columnHeaders", "property": "backColor",
+      "kind": "color", "expectedRef": "colors.tableHeaderBackground", "severity": "minor", "tier": "mandatory",
+      "description": "Header background."
+    },
+    {
+      "id": "TABLE-VALUES-SIZE", "appliesTo": ["tableEx"], "scope": "objects", "object": "values", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.tableValues.size", "severity": "major", "tier": "mandatory",
+      "description": "Table value font size."
+    },
+    {
+      "id": "TABLE-TOTAL-SIZE", "appliesTo": ["tableEx"], "scope": "objects", "object": "total", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.tableMatrixTotals.size", "severity": "major", "tier": "mandatory",
+      "description": "Table total font size."
+    },
+    {
+      "id": "TABLE-ALT-ROW", "appliesTo": ["tableEx", "pivotTable"], "scope": "objects", "object": "values", "property": "backColorSecondary",
+      "kind": "color", "expectedRef": "colors.tableAlternateRowBackground", "severity": "minor", "tier": "mandatory",
+      "description": "Alternate row background."
+    },
+    {
+      "id": "TABLE-GRID-VERTICAL-OFF", "appliesTo": ["tableEx", "pivotTable"], "scope": "objects", "object": "grid", "property": "gridVertical",
+      "kind": "bool", "expected": false, "severity": "minor", "tier": "mandatory",
+      "description": "Vertical gridlines off."
+    },
+    {
+      "id": "TABLE-GRID-HORIZONTAL-COLOR", "appliesTo": ["tableEx", "pivotTable"], "scope": "objects", "object": "grid", "property": "gridHorizontalColor",
+      "kind": "color", "expectedRef": "colors.border", "severity": "minor", "tier": "mandatory",
+      "description": "Subtle horizontal gridlines."
+    },
+    {
+      "id": "TABLE-ROW-PADDING", "appliesTo": ["tableEx", "pivotTable"], "scope": "objects", "object": "grid", "property": "rowPadding",
+      "kind": "number", "expected": 8, "severity": "info", "tier": "recommended",
+      "description": "Row padding target of 8 px."
+    },
+    {
+      "id": "MATRIX-ROWHEADER-SIZE", "appliesTo": ["pivotTable"], "scope": "objects", "object": "rowHeaders", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.matrixRowHeaders.size", "severity": "major", "tier": "mandatory",
+      "description": "Matrix row header font size."
+    },
+    {
+      "id": "MATRIX-COLHEADER-SIZE", "appliesTo": ["pivotTable"], "scope": "objects", "object": "columnHeaders", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.matrixColumnHeaders.size", "severity": "major", "tier": "mandatory",
+      "description": "Matrix column header font size."
+    },
+    {
+      "id": "MATRIX-VALUES-SIZE", "appliesTo": ["pivotTable"], "scope": "objects", "object": "values", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.matrixValues.size", "severity": "major", "tier": "mandatory",
+      "description": "Matrix value font size."
+    },
+    {
+      "id": "MATRIX-TOTAL-SIZE", "appliesTo": ["pivotTable"], "scope": "objects", "object": "total", "property": "fontSize",
+      "kind": "fontSize", "expectedRef": "typography.components.tableMatrixTotals.size", "severity": "major", "tier": "mandatory",
+      "description": "Matrix total font size."
+    }
+  ],
+  "unsupportedNativeTargets": [
+    { "target": "Bar corner radius 2-4 px", "reason": "No bar corner radius property exists in the verified clusteredColumnChart formatting objects. Only the visual container border radius is available.", "tier": "unsupportedNative" },
+    { "target": "Bar occupancy 60-75 percent", "reason": "Controlled indirectly by categoryAxis.innerPadding; actual occupancy depends on category count and visual size.", "tier": "unsupportedNative" },
+    { "target": "Internal visual padding 16 px", "reason": "Set through the padding visual container object; verify per visual because some visuals add their own inner padding.", "tier": "manualVerification" },
+    { "target": "Hover state colors", "reason": "Hover styling is limited to specific visuals (for example buttons) and is not exposed uniformly.", "tier": "manualVerification" },
+    { "target": "Font weight rendering", "reason": "Semibold and Bold depend on the font family name and bold toggle exposed by each visual.", "tier": "manualVerification" }
+  ],
+  "interaction": {
+    "slicerSyncRequired": true,
+    "resetMechanismRequired": true,
+    "defaultSlicerSelectionsAllowedOnlyWithBusinessRequirement": true,
+    "searchEnabledForLongLists": true,
+    "longListThreshold": 20
+  }
+}

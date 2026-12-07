@@ -1,0 +1,3 @@
+relationship sales-project
+	fromColumn: Sales.ProjectKey
+	toColumn: Project.ProjectKey

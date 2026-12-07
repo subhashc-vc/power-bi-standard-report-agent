@@ -1,0 +1,14 @@
+/// Calculated date dimension covering the reporting calendar. Generated with CALENDAR over the sales date range.
+table Calendar
+	dataCategory: Time
+	lineageTag: 33333333-3333-3333-3333-333333333333
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd MMM yyyy
+		summarizeBy: none
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDAR(DATE(2020, 1, 1), DATE(2030, 12, 31))

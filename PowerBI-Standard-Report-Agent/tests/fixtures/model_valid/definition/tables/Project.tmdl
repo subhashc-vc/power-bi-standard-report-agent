@@ -1,0 +1,19 @@
+table Project
+	lineageTag: 22222222-2222-2222-2222-222222222222
+
+	column ProjectKey
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: ProjectKey
+
+	column Budget
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Budget
+		formatString: #,##0.00
+
+	partition Project = m
+		mode: import
+		source = Table.FromRows({})

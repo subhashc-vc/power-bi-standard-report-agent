@@ -1,0 +1,49 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Validation outputs (generated; keep the folder via .gitkeep)
+validation-results/*
+!validation-results/.gitkeep
+
+# Power BI local caches and binaries
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+
+# Secrets and local environment files - never commit credentials
+.env
+.env.*
+*.env
+secrets/
+*.pfx
+*.key
+*.pem
+
+# Node
+node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Editor junk
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Keep empty placeholder folders in Git
+!reports/.gitkeep
+!mockups/.gitkeep
+!validation-results/.gitkeep
+!.github/skills/.gitkeep

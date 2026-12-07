@@ -1,0 +1,119 @@
+{
+  "$comment": "Value formatting and semantic model convention standards. Format strings are Power BI / DAX custom format strings. Numeric measures must keep a numeric data type; format through formatString, not DAX FORMAT().",
+  "version": "1.0.0",
+  "formats": {
+    "wholeNumber": { "formatString": "#,##0", "dataType": "int64", "tier": "mandatory" },
+    "decimalNumber": { "formatString": "#,##0.00", "dataType": "double", "tier": "mandatory" },
+    "percentage": { "formatString": "0.0%", "dataType": "double", "tier": "mandatory" },
+    "currencyUSD": { "formatString": "$#,##0.00", "dataType": "decimal", "tier": "mandatory" },
+    "currencyUSDWhole": { "formatString": "$#,##0", "dataType": "decimal", "tier": "allowedException", "note": "Allowed for large dollar totals where cents add no meaning. Use consistently for the same metric." },
+    "financialSummaryThousands": { "formatString": "$#,##0.0,\"K\"", "tier": "mandatory", "note": "Explicit K unit. A trailing comma divides the displayed value by 1,000 without changing the stored value." },
+    "financialSummaryMillions": { "formatString": "$#,##0.0,,\"M\"", "tier": "mandatory", "note": "Explicit M unit." },
+    "financialSummaryBillions": { "formatString": "$#,##0.0,,,\"B\"", "tier": "mandatory", "note": "Explicit B unit." },
+    "date": { "formatString": "dd MMM yyyy", "dataType": "dateTime", "tier": "mandatory" },
+    "month": { "formatString": "MMM yyyy", "dataType": "dateTime", "tier": "mandatory" },
+    "year": { "formatString": "yyyy", "dataType": "int64", "tier": "mandatory" },
+    "dateTime": { "formatString": "dd MMM yyyy HH:mm", "dataType": "dateTime", "tier": "mandatory" },
+    "durationDays": { "formatString": "#,##0", "tier": "recommended", "note": "Whole number unless fractional days are meaningful; then use #,##0.0." },
+    "durationHours": { "formatString": "#,##0.0", "tier": "mandatory" },
+    "ratio": { "formatString": "0.00", "tier": "mandatory" },
+    "boolean": { "display": ["Yes", "No"], "note": "Display text through a descriptive column or a SWITCH-based label measure only when a text display is required. Keep the underlying Boolean for filtering.", "tier": "recommended" }
+  },
+  "valueRules": {
+    "negativeValues": { "style": "LeadingMinus", "tier": "mandatory", "note": "Do not use parentheses or red-only signaling unless a business requirement exists." },
+    "zero": { "display": "Actual numeric zero", "tier": "mandatory" },
+    "missing": { "display": "Blank or N/A according to business meaning", "tier": "mandatory", "note": "Do not convert BLANK to 0 without understanding the business meaning." },
+    "identifiers": { "preserveLeadingZeros": true, "neverAggregate": true, "dataType": "string", "tier": "mandatory" },
+    "decimalPrecision": "Use the same decimal precision for the same metric on every visual and page.",
+    "displayUnits": "Set explicit display units. Avoid Auto where values are compared across visuals."
+  },
+  "metricFormats": {
+    "currency": "currencyUSD",
+    "multiCurrency": { "note": "Show the ISO currency code in the title or a column when more than one currency appears. Do not sum across currencies without conversion. Use a dynamic format string or a currency column.", "tier": "recommended" },
+    "financialMeasures": "financialSummaryMillions",
+    "percentages": "percentage",
+    "counts": "wholeNumber",
+    "quantities": "wholeNumber",
+    "ratios": "ratio",
+    "rates": "percentage",
+    "durationDays": "durationDays",
+    "durationHours": "durationHours",
+    "dates": "date",
+    "fiscalPeriods": { "note": "Use a fiscal period label column from the date dimension, for example FY2026 Q1, and sort it with a numeric sort-by column.", "tier": "recommended" },
+    "dateTimes": "dateTime",
+    "variance": { "formatString": "#,##0.0;-#,##0.0;0.0", "note": "Leading minus. Do not infer favorable or unfavorable from the sign; use a separate status measure.", "tier": "recommended" },
+    "scheduleMetrics": { "note": "Durations and float in whole days; percent complete in 0.0%; dates in dd MMM yyyy.", "tier": "recommended" },
+    "costMetrics": "currencyUSD",
+    "productivityMetrics": { "formatString": "#,##0.00", "note": "Units per hour or similar; keep one precision per metric.", "tier": "recommended" }
+  },
+  "percentageMeasureNamePatterns": ["%", "(?i)\\bpct\\b", "(?i)percent", "(?i)\\bmargin\\b", "(?i)\\brate\\b"],
+  "semanticModel": {
+    "naming": {
+      "measureNameRegex": "^[A-Z0-9%][^\\[\\]]{0,79}$",
+      "measureNameRegexNote": "Starts with a capital letter or digit, no square brackets, at most 80 characters, business-friendly words with spaces.",
+      "forbiddenMeasurePrefixes": ["m_", "msr_", "Measure ", "calc_", "tmp_"],
+      "forbiddenNameCharacters": ["[", "]"],
+      "forbiddenNameSubstrings": ["  "],
+      "tier": "mandatory"
+    },
+    "descriptions": {
+      "requiredFor": ["measure", "calculatedColumn", "calculatedTable"],
+      "minimumLength": 20,
+      "tier": "mandatory",
+      "note": "Describe business purpose, logic, filters, units and assumptions. Flag objects whose purpose cannot be determined instead of inventing a definition."
+    },
+    "displayFolders": {
+      "requiredForMeasures": true,
+      "separator": "\\",
+      "regex": "^[0-9A-Za-z][0-9A-Za-z &%/\\-\\.]*( - [0-9A-Za-z &%/\\-\\.]+)?(\\\\[0-9A-Za-z][0-9A-Za-z &%/\\-\\.]*)*$",
+      "preferredTemplate": ["01 - Base Measures", "02 - Financial", "03 - Schedule", "04 - Performance KPIs", "05 - Time Intelligence", "06 - Variance Analysis", "07 - Conditional Formatting", "08 - Dynamic Titles", "09 - Helper Measures"],
+      "templateNote": "A template to adapt to the business domain. Do not create empty or irrelevant folders.",
+      "tier": "mandatory"
+    },
+    "formatStrings": {
+      "requiredForNumericMeasures": true,
+      "requiredForDateColumns": true,
+      "tier": "mandatory"
+    },
+    "hiddenTechnicalColumns": {
+      "namePatterns": ["(?i)(^|[\\s_])(key|sk|guid|rowid)$", "(?i)(^|[\\s_])sort[\\s_]*(order|key|by)?$", "(?i)^_"],
+      "mustHideWhenUsedInRelationship": true,
+      "mustHideSortByTargets": true,
+      "tier": "recommended",
+      "note": "Do not hide business identifiers that users filter on. Confirm before hiding."
+    },
+    "dataTypes": {
+      "allowed": ["string", "int64", "double", "decimal", "dateTime", "boolean", "binary"],
+      "identifierNamePatterns": ["(?i)(project|job|contract|wbs|cost[\\s_]*code)[\\s_]*(id|number|no|code)$"],
+      "identifierMustBeString": true,
+      "tier": "recommended"
+    },
+    "summarization": {
+      "keyAndIdColumnsSummarizeBy": "none",
+      "keyAndIdNamePatterns": ["(?i)(^|[\\s_])(id|key|sk|number|no|code)$"],
+      "tier": "recommended"
+    },
+    "dax": {
+      "discouragedFunctions": [
+        { "pattern": "\\bFORMAT\\s*\\(", "reason": "FORMAT converts a numeric value to text. Use formatString or a dynamic format string unless a text label is the intended output." },
+        { "pattern": "\\bALL\\s*\\(", "reason": "ALL removes filters, including project-level and other report filters. Confirm the filter context before keeping it." },
+        { "pattern": "\\bREMOVEFILTERS\\s*\\(", "reason": "REMOVEFILTERS removes filters, including project-level and other report filters. Confirm the filter context before keeping it." },
+        { "pattern": "\\bALLEXCEPT\\s*\\(", "reason": "ALLEXCEPT removes filters on all but the listed columns. Confirm the filter context before keeping it." }
+      ],
+      "divisionRule": "Use DIVIDE() instead of the / operator for division with a variable denominator.",
+      "divisionPattern": "[\\]\\)]\\s*/\\s*[\\[\\(A-Za-z']",
+      "tier": "recommended"
+    },
+    "dateTable": {
+      "requireMarkedDateTable": true,
+      "dataCategory": "Time",
+      "tier": "recommended"
+    },
+    "relationships": {
+      "preferSingleDirectionCrossFilter": true,
+      "bothDirectionNeedsApproval": true,
+      "tier": "recommended"
+    },
+    "preserve": ["existing business logic", "relationships", "row-level security roles", "object-level security", "data sources", "report bindings"]
+  }
+}

@@ -1,0 +1,10 @@
+table Project
+	lineageTag: 22222222-2222-2222-2222-222222222222
+
+	column ProjectKey
+		dataType: string
+		sourceColumn: ProjectKey
+
+	partition Project = m
+		mode: import
+		source = Table.FromRows({})
