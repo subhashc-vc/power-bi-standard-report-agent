@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e340a76a3d439102980c",
+  "position": {
+    "x": 32.097264437689972,
+    "y": 351.61094224924011,
+    "z": 1,
+    "height": 389.54407294832828,
+    "width": 1887.90273556231,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "CALENDAR_MON_YYYY"
+                }
+              },
+              "queryRef": "DimDate.CALENDAR_MON_YYYY",
+              "nativeQueryRef": "CALENDAR_MON_YYYY"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "CALENDAR_DD_MM_YYYY"
+                }
+              },
+              "queryRef": "DimDate.CALENDAR_DD_MM_YYYY",
+              "nativeQueryRef": "CALENDAR_DD_MM_YYYY"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "CALENDAR_YYYY_MM_DD"
+                }
+              },
+              "queryRef": "DimDate.CALENDAR_YYYY_MM_DD",
+              "nativeQueryRef": "CALENDAR_YYYY_MM_DD"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "DATE"
+                }
+              },
+              "queryRef": "DimDate.DATE",
+              "nativeQueryRef": "DATE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "DAY_TYPE"
+                }
+              },
+              "queryRef": "DimDate.DAY_TYPE",
+              "nativeQueryRef": "DAY_TYPE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "DPR_PAY_WEEK"
+                }
+              },
+              "queryRef": "Sum(DimDate.DPR_PAY_WEEK)",
+              "nativeQueryRef": "DPR_PAY_WEEK"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "DPR_PAY_YEAR"
+                }
+              },
+              "queryRef": "Sum(DimDate.DPR_PAY_YEAR)",
+              "nativeQueryRef": "DPR_PAY_YEAR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "afa6e9f80379b0800b88",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "CALENDAR_MON_YYYY"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "65cc82cf68039c04678e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "CALENDAR_DD_MM_YYYY"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1caae30b6add4e0361ec",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "CALENDAR_YYYY_MM_DD"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0597abd0ad018200d549",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "DATE"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e78e81160c0a1199704e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "DAY_TYPE"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ecf46cdb04ca57a0e34a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "DPR_PAY_WEEK"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d5b82c15a4a2107ab9bc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "DPR_PAY_YEAR"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

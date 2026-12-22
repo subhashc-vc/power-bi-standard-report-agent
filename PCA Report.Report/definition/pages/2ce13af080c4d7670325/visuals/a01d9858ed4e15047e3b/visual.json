@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a01d9858ed4e15047e3b",
+  "position": {
+    "x": 53.981762917933132,
+    "y": 304.92401215805472,
+    "z": 0,
+    "height": 630.273556231003,
+    "width": 1829.5440729483282,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "DATE"
+                }
+              },
+              "queryRef": "DimDate.DATE",
+              "nativeQueryRef": "DATE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "DATE_KEY"
+                }
+              },
+              "queryRef": "Sum(DimDate.DATE_KEY)",
+              "nativeQueryRef": "DATE_KEY"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "DAY_NO_OF_MONTH"
+                }
+              },
+              "queryRef": "Sum(DimDate.DAY_NO_OF_MONTH)",
+              "nativeQueryRef": "DAY_NO_OF_MONTH"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "HOLIDAY_NAME_CH"
+                }
+              },
+              "queryRef": "DimDate.HOLIDAY_NAME_CH",
+              "nativeQueryRef": "HOLIDAY_NAME_CH"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "cf220856346340025806",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "DATE"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "57080bea626a7ec0db60",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "DAY_NO_OF_MONTH"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fab8fac291c036b84576",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "DATE_KEY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b31205d0abd804c022e4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "HOLIDAY_NAME_CH"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

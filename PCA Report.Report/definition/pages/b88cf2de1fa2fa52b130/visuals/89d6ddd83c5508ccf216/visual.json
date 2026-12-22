@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "89d6ddd83c5508ccf216",
+  "position": {
+    "x": 260.12269938650303,
+    "y": 250.30674846625766,
+    "z": 0,
+    "height": 405.72748267898385,
+    "width": 261.61662817551962,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "CALENDAR_YEAR"
+                }
+              },
+              "queryRef": "DimDate.CALENDAR_YEAR",
+              "nativeQueryRef": "CALENDAR_YEAR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "# Days"
+                }
+              },
+              "queryRef": "DimDate.# Rows",
+              "nativeQueryRef": "# Days"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "CALENDAR_YEAR"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "59fb742839758f38530e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "CALENDAR_YEAR"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3309fc13f0eb70838e70",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "# Days"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "5eb5460f6d61d405c0a7",
+  "displayName": "Subhash Git 3",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "aff47c9fcc32ad4b5e2a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "CALENDAR_YEAR"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "9e4129b04e97a7b0de19",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "47f1c11055c8d031a0d0",
+        "boundFilter": "aff47c9fcc32ad4b5e2a",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "CALENDAR_YEAR"
+          }
+        }
+      }
+    ]
+  }
+}

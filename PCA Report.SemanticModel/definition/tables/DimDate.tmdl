@@ -1,0 +1,439 @@
+table DimDate
+	lineageTag: 38bb16e8-ad28-4c27-b0be-b0f9463c31da
+
+	measure '# Days' = COUNTROWS(DimDate)
+		formatString: #,0
+		lineageTag: c5e50db2-e19b-40d5-864c-a4a8659c134e
+
+	measure '# Years' = DISTINCTCOUNT(DimDate[CALENDAR_YEAR])
+		formatString: #,0
+		lineageTag: d5b4e215-3680-495b-9d2e-707fc3794980
+
+	measure '# Year Months' = DISTINCTCOUNT(DimDate[CALENDAR_MON_YYYY])
+		formatString: #,0
+		lineageTag: f6901260-a3b0-4097-89c8-e4a43fcc78cb
+
+	measure '# Quarters' = DISTINCTCOUNT(DimDate[CALENDAR_YEAR_QTR])
+		formatString: #,0
+		lineageTag: 73219a45-5375-4d3d-9f14-99bed3b347cf
+
+	column DIM_DATE_SID
+		dataType: double
+		lineageTag: 096e0d99-ef1d-4c25-a66d-1742dd6708cc
+		summarizeBy: count
+		sourceColumn: DIM_DATE_SID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATE_KEY
+		dataType: double
+		lineageTag: acf0784a-f2b7-4252-a7d4-9df99881e967
+		summarizeBy: sum
+		sourceColumn: DATE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e855fcd1-b845-4b01-9fed-648a27801dea
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CALENDAR_DD_MM_YYYY
+		dataType: string
+		lineageTag: 7cf70404-d3b9-48c1-92a2-73006f798710
+		summarizeBy: none
+		sourceColumn: CALENDAR_DD_MM_YYYY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALENDAR_DD_MON_YY
+		dataType: string
+		lineageTag: fa9049dd-8c9e-4ff0-887c-d52e9af92797
+		summarizeBy: none
+		sourceColumn: CALENDAR_DD_MON_YY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALENDAR_MM_DD_YY
+		dataType: string
+		lineageTag: 80cd3008-d53f-4124-aabb-81784a32390e
+		summarizeBy: none
+		sourceColumn: CALENDAR_MM_DD_YY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALENDAR_MM_DD_YYYY
+		dataType: string
+		lineageTag: 9193fdf1-3527-4e30-a0cf-ba4e8e219752
+		summarizeBy: none
+		sourceColumn: CALENDAR_MM_DD_YYYY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALENDAR_MON_YYYY
+		dataType: string
+		lineageTag: d07c23ff-541c-4b6f-a312-9abae5a98d12
+		summarizeBy: none
+		sourceColumn: CALENDAR_MON_YYYY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALENDAR_YYYY_MM_DD
+		dataType: string
+		lineageTag: f841fcd4-83e9-4b22-bc9a-63785cdb80bf
+		summarizeBy: none
+		sourceColumn: CALENDAR_YYYY_MM_DD
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_YY
+		dataType: string
+		lineageTag: 48329373-5b73-440c-96ae-ed1126c67899
+		summarizeBy: none
+		sourceColumn: MONTH_YY
+
+		annotation SummarizationSetBy = Automatic
+
+	column NO_OF_DAYS_IN_MONTH
+		dataType: double
+		lineageTag: dbe647fd-4ce0-4000-ba57-f577c70c8bd2
+		summarizeBy: sum
+		sourceColumn: NO_OF_DAYS_IN_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WEEK_DAY_NAME
+		dataType: string
+		lineageTag: b7097de5-95b9-4310-af26-938eea8d4d27
+		summarizeBy: none
+		sourceColumn: WEEK_DAY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEK_DAY
+		dataType: double
+		lineageTag: 4814b853-dbd6-4e2c-8626-689b264c75ec
+		summarizeBy: sum
+		sourceColumn: WEEK_DAY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WEEK_NO_YEAR
+		dataType: double
+		lineageTag: d27e615c-ced4-4e8a-a62b-1a22dd1c92b0
+		summarizeBy: sum
+		sourceColumn: WEEK_NO_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CALENDAR_QUARTER
+		dataType: double
+		lineageTag: 8ccd627c-d622-4529-94dd-be5bc7a1b0c2
+		summarizeBy: sum
+		sourceColumn: CALENDAR_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR_MONTH
+		dataType: string
+		lineageTag: 029e5e89-99f0-400b-9bac-8bb3f570c3c4
+		summarizeBy: none
+		sourceColumn: YEAR_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column YEAR_WEEK
+		dataType: string
+		lineageTag: edd8b79a-ced2-49db-b60e-d46c87d0dad5
+		summarizeBy: none
+		sourceColumn: YEAR_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALENDAR_QUARTER_DESC
+		dataType: string
+		lineageTag: 46071d5a-09de-4237-bbbb-58189ecbd9ad
+		summarizeBy: none
+		sourceColumn: CALENDAR_QUARTER_DESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALENDAR_YEAR
+		dataType: double
+		formatString: 0
+		lineageTag: ba21c20a-885d-47c9-99c1-de9acd1d996e
+		summarizeBy: none
+		sourceColumn: CALENDAR_YEAR
+
+		annotation SummarizationSetBy = User
+
+	column CALENDAR_YEAR_QTR
+		dataType: string
+		lineageTag: 5235d6f7-aebc-4994-ac29-15c57f49a2aa
+		summarizeBy: none
+		sourceColumn: CALENDAR_YEAR_QTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_ABR
+		dataType: string
+		lineageTag: 9d92c4f9-569d-4ae7-8410-cb5c6b293a91
+		summarizeBy: none
+		sourceColumn: MONTH_ABR
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_NAME
+		dataType: string
+		lineageTag: 47231c6a-d881-4ba4-85a4-cad7efab1ede
+		summarizeBy: none
+		sourceColumn: MONTH_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_NO_OF_YEAR
+		dataType: double
+		lineageTag: 93560cde-564a-4c0d-af04-2a25d11d69d5
+		summarizeBy: sum
+		sourceColumn: MONTH_NO_OF_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IS_WEEK_DAY_FLAG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 226a1e58-f0b9-4cbb-af38-7437a20a3cc1
+		summarizeBy: none
+		sourceColumn: IS_WEEK_DAY_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAY_TYPE
+		dataType: string
+		lineageTag: 92dc0904-66a1-4f62-9144-46ff2365acaa
+		summarizeBy: none
+		sourceColumn: DAY_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAY_NO_OF_MONTH
+		dataType: double
+		lineageTag: 88891d73-520c-4644-91a6-fdbf0d9000b6
+		summarizeBy: sum
+		sourceColumn: DAY_NO_OF_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_NO_OF_YEAR
+		dataType: double
+		lineageTag: 6e175ee8-5d7e-4426-83a1-6a29bb2b0fa7
+		summarizeBy: sum
+		sourceColumn: DAY_NO_OF_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IS_HOLIDAY_CH
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 49b8a47a-ef4d-41e4-9d6d-8862564b16a6
+		summarizeBy: none
+		sourceColumn: IS_HOLIDAY_CH
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLIDAY_NAME_CH
+		dataType: string
+		lineageTag: d92edc7c-8194-4cfe-8df8-1b8c2833122f
+		summarizeBy: none
+		sourceColumn: HOLIDAY_NAME_CH
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_HOLIDAY_DE
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7bf93e33-765b-4208-b652-1b8dd07c6374
+		summarizeBy: none
+		sourceColumn: IS_HOLIDAY_DE
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLIDAY_NAME_DE
+		dataType: string
+		lineageTag: 42fdee98-a71b-4349-a1b9-839e666a3ac6
+		summarizeBy: none
+		sourceColumn: HOLIDAY_NAME_DE
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_HOLIDAY_IN
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8121bf52-67bd-401e-963d-4be06f42bba2
+		summarizeBy: none
+		sourceColumn: IS_HOLIDAY_IN
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLIDAY_NAME_IN
+		dataType: string
+		lineageTag: 57bf0b0d-b25b-4bfc-9194-2badd98be4bf
+		summarizeBy: none
+		sourceColumn: HOLIDAY_NAME_IN
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_HOLIDAY_NL
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cac6b76b-e455-455d-b0f0-80436bc3a0f0
+		summarizeBy: none
+		sourceColumn: IS_HOLIDAY_NL
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLIDAY_NAME_NL
+		dataType: string
+		lineageTag: c5c8171f-cefc-4cbf-8f4c-018c607369e2
+		summarizeBy: none
+		sourceColumn: HOLIDAY_NAME_NL
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_HOLIDAY_UK
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4640df35-c0b4-4c46-a306-e9f5c507f1a4
+		summarizeBy: none
+		sourceColumn: IS_HOLIDAY_UK
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLIDAY_NAME_UK
+		dataType: string
+		lineageTag: e47589d1-052b-4b72-9e1f-384227cc6992
+		summarizeBy: none
+		sourceColumn: HOLIDAY_NAME_UK
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_HOLIDAY_US
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 81b2afa9-b640-4958-be93-a4239fcb50f8
+		summarizeBy: none
+		sourceColumn: IS_HOLIDAY_US
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLIDAY_NAME_US
+		dataType: string
+		lineageTag: 07fefc15-8436-4d58-bfa5-c9897347610a
+		summarizeBy: none
+		sourceColumn: HOLIDAY_NAME_US
+
+		annotation SummarizationSetBy = Automatic
+
+	column FISCAL_YEAR
+		dataType: double
+		lineageTag: 6bf01676-4bc7-40ef-b637-8ba169832953
+		summarizeBy: sum
+		sourceColumn: FISCAL_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FISCAL_QUARTER
+		dataType: double
+		lineageTag: 4fcb9b6d-fa78-411c-9e51-54b82f6926ae
+		summarizeBy: sum
+		sourceColumn: FISCAL_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DPR_PAY_PERIOD_WEEK_ENDING
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fae4734d-09ff-42a5-ba5f-624f74cae6bc
+		summarizeBy: none
+		sourceColumn: DPR_PAY_PERIOD_WEEK_ENDING
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DPR_PAY_PERIOD
+		dataType: double
+		lineageTag: 69452127-1ad8-44df-b4e5-8f120da281ac
+		summarizeBy: sum
+		sourceColumn: DPR_PAY_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DPR_PAY_YEAR
+		dataType: double
+		lineageTag: 6d8b053c-66e5-476f-966d-91a4d323a529
+		summarizeBy: sum
+		sourceColumn: DPR_PAY_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DPR_PAY_WEEK
+		dataType: double
+		lineageTag: 2784086e-75be-4315-adc4-f43fc350dd82
+		summarizeBy: sum
+		sourceColumn: DPR_PAY_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DPR_PAY_MONTH
+		dataType: string
+		lineageTag: 8c2f9cdb-98b9-4f0b-b3e6-f495d83707fb
+		summarizeBy: none
+		sourceColumn: DPR_PAY_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(Snowflake.Databases("dpr.us-east-1.snowflakecomputing.com","Data_Engineer_WH",[Implementation="2.0"]){[Name="PRD_EDWC_DB"]}[Data], "Select * from COMMON_DATA.DIM_DATE", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
