@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6e11068cc280aaa04028",
+  "position": {
+    "x": 10,
+    "y": 0,
+    "z": 0,
+    "height": 280,
+    "width": 280,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "CALENDAR_DD_MM_YYYY"
+                }
+              },
+              "queryRef": "DimDate.CALENDAR_DD_MM_YYYY",
+              "nativeQueryRef": "CALENDAR_DD_MM_YYYY"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "CALENDAR_QUARTER_DESC"
+                }
+              },
+              "queryRef": "DimDate.CALENDAR_QUARTER_DESC",
+              "nativeQueryRef": "CALENDAR_QUARTER_DESC"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3da64c48d0048437406c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "CALENDAR_DD_MM_YYYY"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "bf307aadda7ea8963cde",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "CALENDAR_QUARTER_DESC"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
